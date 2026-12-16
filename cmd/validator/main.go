@@ -128,7 +128,7 @@ func collectCommandURLs(urlMap map[string]checkDetails, deploymentConfig *config
 		return statusReport("Skipping URL check for absolute command path '%s' on platform %s-%s.", commandNameUnix, os, arch)
 	}
 	if !strings.Contains(commandNameUnix, "/") {
-		return errorReport("Path '%s' is not a relative path which descends into at least one folder.", commandNameUnix)
+		return errorReport("Relative path '%s' does not descend into at least one folder.", commandNameUnix)
 	}
 	bundleName := misc.FirstElementOfPath(commandNameUnix)
 	bundleURL := getBundleURL(bundleName, deploymentConfig)
