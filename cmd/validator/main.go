@@ -123,8 +123,12 @@ func addUrlWithDetails(urlMap map[string]checkDetails, url string, details check
 
 func collectCommandURLs(urlMap map[string]checkDetails, deploymentConfig *config.DeploymentConfig, os, arch string, command config.Command, skipJarCheck bool) *report {
 	commandNameUnix := strings.ReplaceAll(command.Name, `\`, "/")
-	if path.IsAbs(commandNameUnix) || !strings.Contains(commandNameUnix, "/") {
-		return errorReport("Path '%s' is not a relative path which descends into at least one folder.", commandNameUnix)
+	if path.IsAbs(commandNameUnix) {
+		// A system binary such as /usr/bin/osascript: nothing to check on the server.
+		return statusReport("Skipping URL check for absolute command path '%s' on platform %s-%s.", commandNameUnix, os, arch)
+	}
+	if !strings.Contains(commandNameUnix, "/") {
+		return errorReport("Relative path '%s' does not descend into at least one folder.", commandNameUnix)
 	}
 	bundleName := misc.FirstElementOfPath(commandNameUnix)
 	bundleURL := getBundleURL(bundleName, deploymentConfig)
