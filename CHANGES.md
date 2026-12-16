@@ -11,6 +11,7 @@
 * Validate `BaseURL` and `IsUpdateMandatory` correctly in the deployment-config schema.
 * Reject invalid file paths in bundle info files before updating local bundles.
 * `make tools` now builds `metawriter`.
+* `validator`: Accept commands with an absolute Unix path (e.g. `/usr/bin/osascript`), as documented for `Execution.Commands[].Name`. Their URL check is skipped with a status message instead of failing validation.
 
 ## v1.8.2 (2023-12-21)
 ### Features
